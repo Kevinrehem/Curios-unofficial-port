@@ -6,7 +6,7 @@ import java.nio.charset.StandardCharsets
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.78'
+    id 'net.neoforged.moddev' version '2.+'
     id 'idea'
     id 'com.modrinth.minotaur' version '2.+'
     id 'net.darkhax.curseforgegradle' version '1.+'
@@ -42,17 +42,17 @@ base {
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
-    withSourcesJar()
+//    withSourcesJar()
 }
 
 neoForge {
     version = project.neoforge_version
     addModdingDependenciesTo sourceSets.test
 
-    parchment {
-        mappingsVersion = project.parchment_mappings_version
-        minecraftVersion = project.parchment_minecraft_version
-    }
+//    parchment {
+//        mappingsVersion = project.parchment_mappings_version
+//        minecraftVersion = project.parchment_minecraft_version
+//    }
     accessTransformers.from "src/main/resources/META-INF/accesstransformer.cfg"
 
     runs {
@@ -108,12 +108,14 @@ task apiJar(type: Jar) {
     from sourceSets.main.output
 }
 
-sourcesJar {
+tasks.register('sourcesJar', Jar) {
+    archiveClassifier.set('sources')
     from(rootProject.file("LICENSE"))
     from(rootProject.file("COPYING"))
     from(rootProject.file("COPYING.LESSER"))
     from(rootProject.file("README.md"))
     from(rootProject.file("CHANGELOG.md"))
+    from sourceSets.main.allSource
 }
 
 jar {
@@ -312,8 +314,8 @@ tasks.withType(JavaCompile).configureEach {
 
 idea {
     module {
-        downloadSources = true
-        downloadJavadoc = true
+        downloadSources = false
+        downloadJavadoc = false
     }
 }
 

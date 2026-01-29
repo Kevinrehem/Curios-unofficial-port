@@ -42,7 +42,6 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.common.util.INBTSerializable;
 import top.theillusivec4.curios.api.CuriosSlotTypes;
 import top.theillusivec4.curios.api.SlotResult;
 import top.theillusivec4.curios.api.type.ISlotType;
@@ -51,7 +50,7 @@ import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 import top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler;
 import top.theillusivec4.curios.common.inventory.CurioStacksHandler;
 
-public class CurioInventory implements INBTSerializable<CompoundTag> {
+public class CurioInventory {
 
   final Map<String, ICurioStacksHandler> curios = new LinkedHashMap<>();
   ICuriosItemHandler curiosItemHandler;
@@ -221,7 +220,6 @@ public class CurioInventory implements INBTSerializable<CompoundTag> {
     this.curios.putAll(curios);
   }
 
-  @Override
   public CompoundTag serializeNBT(@Nonnull HolderLookup.Provider provider) {
 
     if (!this.deserialized.isEmpty()) {
@@ -241,7 +239,6 @@ public class CurioInventory implements INBTSerializable<CompoundTag> {
     return compound;
   }
 
-  @Override
   public void deserializeNBT(@Nonnull HolderLookup.Provider provider, @Nonnull CompoundTag nbt) {
     this.deserialized = nbt;
     this.markDeserialized = true;

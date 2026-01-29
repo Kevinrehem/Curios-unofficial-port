@@ -33,6 +33,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.entity.state.PlayerRenderState;
 import net.minecraft.core.Holder;
 import net.minecraft.core.NonNullList;
@@ -79,7 +80,7 @@ public class CuriosClientEvents {
           entityRenderer = mc.getEntityRenderDispatcher().getRenderer(clientPlayer);
       EntityRenderState renderState = entityRenderer.createRenderState();
 
-      if (renderState instanceof PlayerRenderState playerRenderState) {
+      if (renderState instanceof HumanoidRenderState playerRenderState) {
         CuriosApi.getCuriosInventory(clientPlayer)
             .ifPresent(handler -> handler.getCurios().forEach((id, stacksHandler) -> {
               IDynamicStackHandler stackHandler = stacksHandler.getStacks();

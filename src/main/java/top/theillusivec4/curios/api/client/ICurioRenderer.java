@@ -42,7 +42,6 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
-import net.minecraft.client.renderer.entity.state.PlayerRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.HumanoidArm;
@@ -179,7 +178,7 @@ public interface ICurioRenderer {
       HumanoidArm arm,
       PoseStack poseStack,
       MultiBufferSource renderTypeBuffer,
-      PlayerRenderState playerRenderState,
+      HumanoidRenderState playerRenderState,
       AbstractClientPlayer clientPlayer,
       int packedLight) {
     // NO-OP
@@ -368,7 +367,7 @@ public interface ICurioRenderer {
    *
    * <p>This also implements
    * {@link #renderFirstPersonHand(ItemStack, SlotContext, HumanoidArm, PoseStack,
-   * MultiBufferSource, PlayerRenderState, AbstractClientPlayer, int)} with the same rendering that
+   * MultiBufferSource, HumanoidRenderState, AbstractClientPlayer, int)} with the same rendering that
    * is performed in {@link #render(ItemStack, SlotContext, PoseStack, MultiBufferSource, int,
    * LivingEntityRenderState, RenderLayerParent, EntityRendererProvider.Context, float, float)}.
    */
@@ -419,7 +418,7 @@ public interface ICurioRenderer {
                                        HumanoidArm arm,
                                        PoseStack poseStack,
                                        MultiBufferSource renderTypeBuffer,
-                                       PlayerRenderState playerRenderState,
+                                       HumanoidRenderState playerRenderState,
                                        AbstractClientPlayer clientPlayer,
                                        int packedLight) {
       HumanoidModel<? extends HumanoidRenderState> model = this.getModel(stack, slotContext);
